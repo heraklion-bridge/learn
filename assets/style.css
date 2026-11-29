@@ -58,17 +58,36 @@ h1, h2, h3, h4, h5 { font-family: var(--font-head); color: var(--head); line-hei
 .ico { width: 1.1em; height: 1.1em; }
 
 /* ---------- σελίδα: μπάρα εικονιδίων αριστερά, περιεχόμενο, πλευρικό μενού ---------- */
-.rail { position: fixed; z-index: 40; left: 0; top: 0; bottom: 0; width: var(--rail); background: var(--card); display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 6px; box-shadow: 1px 0 0 var(--line); }
+.rail { position: fixed; z-index: 40; left: 0; top: 0; bottom: 0; width: var(--rail); background: var(--card); display: flex; flex-direction: column; align-items: stretch; padding: 14px 10px; gap: 6px; box-shadow: 1px 0 0 var(--line); }
 .rail .spacer { flex: 1; }
-.rail-link { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; color: var(--text2); text-decoration: none; }
+.rail svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rail-brand { display: flex; align-items: center; justify-content: center; gap: 12px; height: 46px; margin-bottom: 8px; border-radius: 10px; color: var(--head); text-decoration: none; }
+.rail-brand img { display: block; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+.rail-brand .brand-name { display: none; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.rail-brand:hover { background: var(--hover); }
+.rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rail-item { position: relative; }
+.rail-link { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text2); font: inherit; font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; }
 .rail-link:hover { background: var(--hover); color: var(--link); }
-.rail-link.current { background: var(--accent-soft); color: var(--link); }
-.rail-link svg { width: 20px; height: 20px; }
-.rail-link .tip { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 14px; line-height: 1.4; color: var(--ink); box-shadow: 0 4px 12px rgba(0, 0, 0, .08); opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 50; }
-.rail-link:hover .tip, .rail-link:focus-visible .tip { opacity: 1; }
-.rail-link.club { width: 44px; height: 44px; }
-.rail-link.club img { display: block; width: 34px; height: 34px; border-radius: 50%; }
-.rail-link.club:hover { background: var(--hover); }
+.rail-link.current, .rail-item.current > .rail-link { background: var(--accent-soft); color: var(--link); }
+.rail-link svg { width: 22px; height: 22px; flex: none; }
+.rail-link .lbl { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 14px; line-height: 1.4; color: var(--ink); box-shadow: 0 4px 12px rgba(0, 0, 0, .08); opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 50; }
+.rail-link:hover .lbl, .rail-link:focus-visible .lbl { opacity: 1; }
+/* «Αρχική σελίδα Ομίλου»: πρώτο κουμπί, ξεχωριστό από τα κουμπιά του Μάθε Μπριτζ */
+.rail-back { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.rail-back .rail-link { box-shadow: inset 0 0 0 1.5px var(--border); color: var(--link); }
+.rail-back .rail-link:hover { background: var(--accent-soft); }
+.rail-toggle { display: none; }
+
+/* πλατιά οθόνη: η μπάρα δείχνει και τα ονόματα */
+@media (min-width: 1180px) {
+  :root { --rail: 236px; }
+  .rail { padding: 18px 14px; }
+  .rail-brand { justify-content: flex-start; padding: 0 6px; height: 54px; }
+  .rail-brand .brand-name { display: block; }
+  .rail-link { justify-content: flex-start; padding: 0 12px; }
+  .rail-link .lbl { position: static; transform: none; opacity: 1; background: none; border: 0; box-shadow: none; padding: 0; font-size: 15px; color: inherit; pointer-events: auto; }
+}
 
 .shell { margin-left: var(--rail); padding: 40px 32px 0; min-height: 100vh; display: flex; flex-direction: column; }
 .shell-in { width: 100%; max-width: 1312px; margin: 0 auto; flex: 1; }
@@ -170,7 +189,7 @@ main.page > :first-child { margin-top: 0; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
-.site-footer .report { max-width: 1312px; margin: 20px auto 0; font-size: 14px; color: var(--ink); }
+.site-footer .phones p { margin: 0 0 .5em; }
 .site-footer .copy { max-width: 1312px; margin: 20px auto 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
 
 /* ---------- ανάλογα με το πλάτος ---------- */
@@ -180,10 +199,25 @@ main.page > :first-child { margin-top: 0; }
   .page-head h1 { font-size: 38px; }
 }
 @media (max-width: 720px) {
-  .rail { position: sticky; top: 0; bottom: auto; left: 0; width: 100%; height: 56px; flex-direction: row; justify-content: center; padding: 8px 12px; gap: 4px; box-shadow: 0 1px 0 var(--line); }
-  .rail .spacer { flex: 1; }
-    .rail-link .tip { display: none; }
-  .shell { margin-left: 0; padding: 20px 16px 0; min-height: calc(100vh - 56px); }
+  :root { --rail: 0px; }
+  .rail { position: sticky; top: 0; bottom: auto; left: 0; width: 100%; height: 58px; flex-direction: row; align-items: center; padding: 8px 12px; gap: 6px; box-shadow: 0 1px 0 var(--line); }
+  .rail-brand { margin: 0; height: 42px; }
+  .rail-brand img { width: 36px; height: 36px; }
+  .rail-brand .brand-name { display: block; font-size: 14px; }
+  .rail .theme-btn, .rail-toggle { display: flex; width: 44px; flex: none; }
+  .rail .theme-btn .lbl { display: none; }
+  .rail-toggle { align-items: center; justify-content: center; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text2); cursor: pointer; }
+  .rail-toggle:hover, .rail-toggle[aria-expanded="true"] { background: var(--hover); color: var(--link); }
+  .rail-toggle svg { width: 24px; height: 24px; }
+  .rail-toggle .i-x { display: none; }
+  .rail-toggle[aria-expanded="true"] .i-x { display: block; }
+  .rail-toggle[aria-expanded="true"] .i-bars { display: none; }
+  /* το μενού ανοίγει σαν κάρτα κάτω από τη μπάρα */
+  .rail-list { display: none; position: absolute; left: 0; right: 0; top: 100%; padding: 8px 12px 14px; background: var(--card); box-shadow: 0 10px 24px rgba(0, 0, 0, .16); max-height: calc(100vh - 58px); overflow-y: auto; }
+  .rail-list.open { display: flex; }
+  .rail-link { justify-content: flex-start; padding: 0 12px; height: 46px; }
+  .rail-link .lbl { position: static; transform: none; opacity: 1; background: none; border: 0; box-shadow: none; padding: 0; font-size: 16px; color: inherit; }
+  .shell { margin-left: 0; padding: 20px 16px 0; min-height: calc(100vh - 58px); }
   .page-head h1 { font-size: 30px; }
   .page-icon { width: 46px; height: 46px; }
   .page-icon svg { width: 24px; height: 24px; }

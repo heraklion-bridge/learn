@@ -4,7 +4,7 @@
    Αυτό που θα αλλάζετε συχνότερα βρίσκεται στο μπλοκ SITE από κάτω:
      • cycles → οι κύκλοι μαθημάτων και οι ενότητές τους (τίτλος, λέξεις για την αναζήτηση).
                 Εμφανίζονται στο πλευρικό μενού ως «Μαθήματα → Α κύκλος» και «Quiz → Α' κύκλος».
-     • rail   → τα εικονίδια της μπάρας αριστερά.
+     • rail   → τα κουμπιά της μπάρας αριστερά (ίδια μπάρα με την αρχική σελίδα του Ομίλου).
      • footer → διεύθυνση, ώρες, e-mail, τηλέφωνα.
    Οι διευθύνσεις γράφονται σχετικά με τη ρίζα του site (π.χ. 'quiz/'). Μια πλήρης
    διεύθυνση που αρχίζει με https:// χρησιμοποιείται όπως είναι.
@@ -66,21 +66,22 @@ const SITE = {
 
   /* ----- Μπάρα εικονιδίων αριστερά ----- */
   rail: [
-    { id: 'home', label: 'Αρχική', href: '', icon: 'spade' },
+    { id: 'home', label: 'Μάθε Μπριτζ', href: '', icon: 'spade' },
     { id: 'lectures', label: 'Μαθήματα', href: 'lectures/', icon: 'book' },
     { id: 'quiz', label: 'Quiz', href: 'quiz/', icon: 'check' },
     { id: 'paiktes', label: 'Για παίκτες', href: 'paiktes/', icon: 'users' }
   ],
-  club: { label: 'Σελίδα Ομίλου', href: 'https://www.heraklion-bridge.gr/' },
+  /* Η αρχική σελίδα του Ομίλου: το λογότυπο πάνω αριστερά και το κουμπί «Αρχική σελίδα Ομίλου» στη μπάρα οδηγούν εκεί */
+  club: { label: 'Αρχική σελίδα Ομίλου', name: 'Όμιλος Μπριτζ<br>Ηρακλείου', href: 'https://www.heraklion-bridge.gr/' },
   themeLabel: 'Σκούρο θέμα',
 
   /* ----- Υποσέλιδο ----- */
   footer: {
     address: ['Λεωφόρος Δημοκρατίας 73'],
-    hours: ['Κυριακή, Δευτέρα, Τετάρτη, Πέμπτη: 19:30–23:00'],
+    hours: ['Κυριακή: 19:30–23:00', 'Δευτέρα: 19:30–23:00', 'Τετάρτη: 19:30–23:00', 'Πέμπτη: 19:30–23:00'],
     emailUser: 'omi', emailDomain: 'hellasbridge.org',   // γραμμένο σε δύο μέρη, ώστε να μην το διαβάζουν τα bots
     // επικοινωνία για προβλήματα / λάθη: το e-mail δεν υπάρχει πουθενά στο HTML, φτιάχνεται από το JavaScript (και αυτό σε δύο μέρη)
-    reportName: 'τον κ. Καμαριανάκη Μάνο', reportUser: 'm.kamarianakis', reportDomain: 'gmail.com',
+    reportUser: 'm.kamarianakis', reportDomain: 'gmail.com',
     facebook: 'http://fb.com/HeraklionBridgeClub',
     instagram: 'https://www.instagram.com/heraklionbridgeclub/',
     social: 'HeraklionBridgeClub',
@@ -116,7 +117,13 @@ const SITE = {
     tree: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6H12a4 4 0 0 1 4 4v.5M8.5 18H12a4 4 0 0 0 4-4v-.5"/>',
     moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-    chev: '<path d="m9 18 6-6-6-6"/>'
+    chev: '<path d="m9 18 6-6-6-6"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    bars: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    mail: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
+    facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>'
   };
   function svg(name, cls) {
     return '<svg class="' + (cls || 'ico-lg') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + '</svg>';
@@ -142,20 +149,41 @@ const SITE = {
   }
   applyTheme(currentTheme());
 
-  /* ----- μπάρα εικονιδίων ----- */
+  /* ----- μπάρα μενού αριστερά (όπως στην αρχική σελίδα του Ομίλου) ----- */
   function buildRail() {
-    var links = SITE.rail.map(function (r) {
-      return '<a class="rail-link' + (r.id === current ? ' current' : '') + '" href="' + esc(url(r.href)) + '" aria-label="' + esc(r.label) + '"' + (r.id === current ? ' aria-current="page"' : '') + '>' +
-        svg(r.icon) + '<span class="tip">' + esc(r.label) + '</span></a>';
+    var items = SITE.rail.map(function (r) {
+      var on = r.id === current;
+      return '<li class="rail-item' + (on ? ' current' : '') + '"><a class="rail-link" href="' + esc(url(r.href)) + '"' + (on ? ' aria-current="page"' : '') + '>' +
+        svg(r.icon) + '<span class="lbl">' + esc(r.label) + '</span></a></li>';
     }).join('');
+    var club = SITE.club;
     var rail = document.createElement('nav');
     rail.className = 'rail';
     rail.setAttribute('aria-label', 'Κύριο μενού');
     rail.innerHTML =
-      links + '<span class="spacer"></span>' +
+      '<a class="rail-brand" href="' + esc(club.href) + '" aria-label="' + esc(club.label) + '">' +
+        '<img src="' + esc(url('assets/img/logo.png')) + '" width="40" height="40" alt=""><span class="brand-name">' + club.name + '</span></a>' +
+      '<ul class="rail-list" id="site-nav">' +
+        '<li class="rail-item rail-back"><a class="rail-link" href="' + esc(club.href) + '">' + svg('home') + '<span class="lbl">' + esc(club.label) + '</span></a></li>' +
+        items +
+      '</ul>' +
+      '<span class="spacer"></span>' +
       '<button type="button" class="rail-link theme-btn" aria-label="' + esc(SITE.themeLabel) + '" aria-pressed="' + (currentTheme() === 'dark') + '">' +
-        svg('moon').replace('<svg class="', '<svg class="i-moon ') + svg('sun').replace('<svg class="', '<svg class="i-sun ') + '<span class="tip">' + esc(SITE.themeLabel) + '</span></button>' +
-      '<a class="rail-link club" href="' + esc(SITE.club.href) + '" aria-label="' + esc(SITE.club.label) + '"><img src="' + esc(url('assets/img/logo.png')) + '" width="34" height="34" alt=""><span class="tip">' + esc(SITE.club.label) + '</span></a>';
+        svg('moon', 'i-moon') + svg('sun', 'i-sun') + '<span class="lbl">' + esc(SITE.themeLabel) + '</span></button>' +
+      '<button type="button" class="rail-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Μενού">' + svg('bars', 'i-bars') + svg('x', 'i-x') + '</button>';
+
+    var list = rail.querySelector('.rail-list');
+    var toggle = rail.querySelector('.rail-toggle');
+    toggle.addEventListener('click', function () {
+      var open = list.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function (e) {
+      if (!rail.contains(e.target)) {
+        list.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
     return rail;
   }
 
@@ -279,27 +307,27 @@ const SITE = {
     return aside;
   }
 
-  /* ----- υποσέλιδο ----- */
+  /* ----- υποσέλιδο (όπως στην αρχική σελίδα του Ομίλου) ----- */
   function buildFooter() {
     var f = SITE.footer;
     var email = f.emailUser + '@' + f.emailDomain;
     var report = f.reportUser + '@' + f.reportDomain;
     var phones = f.phones.map(function (p) {
-      return '<li>' + esc(p.name) + ' · <a href="tel:' + esc(p.tel.replace(/\s+/g, '')) + '">' + esc(p.tel) + '</a></li>';
+      return '<p>' + esc(p.name) + '<br><a href="tel:' + esc(p.tel.replace(/\s+/g, '')) + '">' + esc(p.tel) + '</a></p>';
     }).join('');
     var footer = document.createElement('footer');
     footer.className = 'site-footer';
     footer.innerHTML =
       '<div class="cols">' +
-        '<div><h2>Που βρισκόμαστε</h2>' + f.address.map(esc).join('<br>') + '<br>' + f.hours.map(esc).join(' · ') + '</div>' +
+        '<div><h2>Πού &amp; πότε</h2>' + f.address.map(esc).join('<br>') + '<br><br>' + f.hours.map(esc).join('<br>') + '</div>' +
         '<div><h2>Επικοινωνία</h2><ul>' +
-          '<li><a href="mailto:' + esc(email) + '">' + esc(email) + '</a></li>' +
-          '<li><a href="' + esc(f.facebook) + '" rel="noopener">Facebook · ' + esc(f.social) + '</a></li>' +
-          '<li><a href="' + esc(f.instagram) + '" rel="noopener">Instagram · ' + esc(f.social) + '</a></li></ul></div>' +
-        '<div><h2>Τηλέφωνα</h2><ul>' + phones + '</ul></div>' +
+          '<li>' + svg('mail', 'ico') + '<a href="mailto:' + esc(email) + '">' + esc(email) + '</a></li>' +
+          '<li>' + svg('facebook', 'ico') + '<a href="' + esc(f.facebook) + '" rel="noopener">' + esc(f.social) + '</a></li>' +
+          '<li>' + svg('instagram', 'ico') + '<a href="' + esc(f.instagram) + '" rel="noopener">' + esc(f.social) + '</a></li>' +
+        '</ul></div>' +
+        '<div class="phones"><h2>Τηλέφωνα</h2>' + phones + '</div>' +
       '</div>' +
-      '<p class="report">Εάν εντοπίσατε κάποιο πρόβλημα ή λάθος επικοινωνήστε με ' + esc(f.reportName) + ' (<a href="mailto:' + esc(report) + '">' + esc(report) + '</a>)</p>' +
-      '<div class="copy">© ' + new Date().getFullYear() + ' Όμιλος Μπριτζ Ηρακλείου (ΟΜΗ) · <a href="https://www.heraklion-bridge.gr/">www.heraklion-bridge.gr</a><br>Ανώνυμα στατιστικά χρήσης, χωρίς cookies.</div>';
+      '<div class="copy">© ' + new Date().getFullYear() + ' Όμιλος Μπριτζ Ηρακλείου (ΟΜΗ) · Ανώνυμα στατιστικά χρήσης, χωρίς cookies. · Για οποιοδήποτε θέμα με την σελίδα στείλτε email στο: <a href="mailto:' + esc(report) + '">' + esc(report) + '</a></div>';
     return footer;
   }
 
