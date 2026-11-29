@@ -95,7 +95,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-head); color: var(--head); line-hei
 .page-head .crumbs { flex-basis: 100%; margin: 0 0 -6px; }
 .page-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 10px; background: var(--card); box-shadow: var(--shadow); color: var(--link); flex: none; }
 .page-icon svg { width: 30px; height: 30px; }
-.page-head h1 { margin: 0; font-size: 44px; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
+.page-head h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
 .shell-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
 
 main.page { display: block; min-width: 0; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 28px 32px 36px; }
@@ -120,7 +120,7 @@ main.page > :first-child { margin-top: 0; }
 .side-card h2 { margin: 0 0 8px; padding: 0 8px 10px; font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--line); }
 .side-group { margin: 0 0 2px; }
 .side-card > .side-group + .side-group { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-.side-row { display: flex; align-items: center; gap: 4px; padding: 0 12px 0 4px; border-radius: 8px; font-size: 14.5px; font-weight: 450; line-height: 1.35; color: var(--text2); }
+.side-row { display: flex; align-items: center; gap: 4px; padding: 0 12px 0 4px; border-radius: 8px; font-size: 15px; font-weight: 450; line-height: 1.35; color: var(--text2); }
 .side-row:hover { background: var(--hover); color: var(--ink); }
 .side-row.current { background: var(--accent-soft); color: var(--link); }
 .side-row .chev-btn { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 32px; padding: 0; border: 0; background: none; color: var(--faint); cursor: pointer; }
@@ -133,7 +133,7 @@ main.page > :first-child { margin-top: 0; }
 .side-group.open > .side-nest { display: block; }
 .side-sub { list-style: none; margin: 2px 0 6px; padding: 0 0 0 30px; display: none; }
 .side-group.open > .side-sub { display: block; }
-.side-sub a { display: block; padding: 5px 8px; border-radius: 6px; font-size: 13.5px; line-height: 1.35; color: var(--text2); text-decoration: none; }
+.side-sub a { display: block; padding: 5px 8px; border-radius: 6px; font-size: 14.5px; line-height: 1.35; color: var(--text2); text-decoration: none; }
 .side-sub a b { font-weight: 600; color: var(--link); margin-right: 4px; font-variant-numeric: tabular-nums; }
 .side-sub a:hover { background: var(--hover); color: var(--ink); }
 .side-sub a.current { background: var(--accent-soft); color: var(--link); font-weight: 600; }
@@ -154,7 +154,7 @@ main.page > :first-child { margin-top: 0; }
 .list-head strong { color: var(--ink); font-weight: 600; }
 .sub-head { display: flex; align-items: center; gap: 14px; margin: 30px 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: .01em; }
 .sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.intro { max-width: 70ch; margin: 0 0 22px; color: var(--text2); }
+.intro { max-width: 70ch; margin: 0 0 22px; font-size: 1.1rem; color: var(--ink); }
 .res-list { display: flex; flex-direction: column; }
 .res { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 4px 28px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .res:first-child { border-top: 0; }
@@ -196,7 +196,6 @@ main.page > :first-child { margin-top: 0; }
 @media (max-width: 1100px) {
   .shell-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .side { position: static; max-height: none; overflow: visible; }
-  .page-head h1 { font-size: 38px; }
 }
 @media (max-width: 720px) {
   :root { --rail: 0px; }
@@ -218,7 +217,6 @@ main.page > :first-child { margin-top: 0; }
   .rail-link { justify-content: flex-start; padding: 0 12px; height: 46px; }
   .rail-link .lbl { position: static; transform: none; opacity: 1; background: none; border: 0; box-shadow: none; padding: 0; font-size: 16px; color: inherit; }
   .shell { margin-left: 0; padding: 20px 16px 0; min-height: calc(100vh - 58px); }
-  .page-head h1 { font-size: 30px; }
   .page-icon { width: 46px; height: 46px; }
   .page-icon svg { width: 24px; height: 24px; }
   main.page { padding: 20px 16px 28px; }
@@ -321,7 +319,7 @@ html.js body:not(.ready) main.page { opacity: 0; animation: reveal 0s 1.5s forwa
 }
 
 /* ---------- κοινά για σελίδες κειμένου: τίτλοι, λίστες, πλαίσια ---------- */
-.page h2 { margin: 1.8em 0 .5em; font-size: 1.35rem; font-weight: 600; }
+.page h2 { margin: 1.8em 0 .5em; font-size: 1.5rem; font-weight: 600; }
 .page ul, .page ol { padding-left: 1.3em; }
 .page li { margin: .35em 0; }
 .callout { margin: 1.2em 0; padding: 14px 18px; background: var(--soft); border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; }
