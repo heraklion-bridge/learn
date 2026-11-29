@@ -561,7 +561,7 @@ html.js body:not(.ready) main.page { opacity: 0; animation: reveal 0s 1.5s forwa
 .tc, .pcard, .deal .dhand { --head: #22262a; --ink: #14283b; --muted: #5e7587; --red: #c0392b; }
 
 /* ---------- κουμπί θέματος ---------- */
-.theme-btn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.theme-btn { padding: 0; border: 0; background: none; cursor: pointer; }   /* the font comes from .rail-link */
 .theme-btn .i-sun { display: none; }
 :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
 :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
