@@ -346,7 +346,8 @@
 
     var again = el('button', { type: 'button', class: 'btn', text: 'Παίξτε ξανά' });
     again.addEventListener('click', function () { start(); root.scrollIntoView({ block: 'start' }); });
-    var links = [again, el('a', { class: 'btn btn--outline', href: ROOT + 'quiz/a-kyklos/', text: "← Quiz Α' Κύκλου Μαθημάτων" })];
+    var back = QUIZ.back || { href: 'quiz/a-kyklos/', label: "← Quiz Α' Κύκλου Μαθημάτων" };   // κάθε κύκλος έχει τη δική του λίστα (QUIZ.back στο questions.js)
+    var links = [again, el('a', { class: 'btn btn--outline', href: ROOT + back.href, text: back.label })];
     cardEl.appendChild(el('div', { class: 'btn-row center' }, links));
 
     root.innerHTML = '';

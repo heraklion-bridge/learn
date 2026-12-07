@@ -5,7 +5,7 @@ Usage (from the repository root):  python3 .claude/skills/lecture-from-summary/c
 Example:                           python3 .claude/skills/lecture-from-summary/check.py epilogi-symvolaiou
 
 It reads lectures/<slug>/index.html, quiz/<slug>/index.html, quiz/<slug>/questions.js, the cycle list pages
-(lectures/a-kyklos/index.html, quiz/a-kyklos/index.html) and the sidebar data in assets/site.js,
+(lectures/<cycle>/index.html and quiz/<cycle>/index.html, e.g. a-kyklos / b-kyklos) and the sidebar data in assets/site.js,
 and prints PASS / FAIL lines. Exit code 1 if anything fails. It does not replace looking at the slides.
 """
 import os
@@ -42,6 +42,17 @@ def find(pattern, s, flags=0, limit=6):
         if len(out) >= limit:
             break
     return out
+
+
+def find_cycle(slug):
+    """The cycle folder (e.g. a-kyklos, b-kyklos) whose lecture list page has a row for the unit."""
+    ld = os.path.join(ROOT, 'lectures')
+    for d in sorted(os.listdir(ld)):
+        idx = os.path.join(ld, d, 'index.html')
+        if d.endswith('-kyklos') and os.path.exists(idx):
+            if ('href="../%s/"' % slug) in read('lectures/%s/index.html' % d):
+                return d
+    return None
 
 
 def check_unit(slug):
@@ -114,14 +125,17 @@ def check_unit(slug):
     # 6. counts: slides and questions agree with the tiles and the last slide
     slides = len(re.findall(r'<section', src['deck']))
     questions = len(re.findall(r'^    \{', src['questions'], re.M))
-    li = read('lectures/a-kyklos/index.html')
-    qi = read('quiz/a-kyklos/index.html')
+    cycle = find_cycle(slug)
+    report(bool(cycle), 'unit is listed in a cycle page (lectures/<cycle>/index.html)', cycle or 'none found')
+    cycle = cycle or 'a-kyklos'
+    li = read('lectures/%s/index.html' % cycle)
+    qi = read('quiz/%s/index.html' % cycle)
     row = r'<a class="res" href="\.\./%s/">(?:(?!</a>).)*?(\d+) %s'
     tile_l = re.search(row % (re.escape(slug), 'διαφάνειες'), li, re.S)
     tile_q = re.search(row % (re.escape(slug), 'ερωτήσεις'), qi, re.S)
-    report(bool(tile_l) and int(tile_l.group(1)) == slides, 'lectures/a-kyklos/index.html row says %d slides' % slides,
+    report(bool(tile_l) and int(tile_l.group(1)) == slides, 'lectures/%s/index.html row says %d slides' % (cycle, slides),
            'row: %s' % (tile_l.group(1) if tile_l else 'missing'))
-    report(bool(tile_q) and int(tile_q.group(1)) == questions, 'quiz/a-kyklos/index.html row says %d questions' % questions,
+    report(bool(tile_q) and int(tile_q.group(1)) == questions, 'quiz/%s/index.html row says %d questions' % (cycle, questions),
            'row: %s' % (tile_q.group(1) if tile_q else 'missing'))
     report(("slug: '%s'" % slug) in read('assets/site.js'), "assets/site.js lists the unit in SITE.cycles (sidebar and search)")
     last = re.search(r'(\d+) ερωτήσεις', src['deck'])
@@ -139,7 +153,7 @@ def check_unit(slug):
 
     # 8. minimal end-of-unit links: last slide = quiz + back to the list; quiz page has no extra note
     btns = re.findall(r'<a class="btnlink[^"]*" href="([^"]+)"', src['deck'])
-    report(sorted(btns) == sorted(['../../quiz/%s/' % slug, '../a-kyklos/']), 'last slide has only the quiz button and the back button', ', '.join(btns))
+    report(sorted(btns) == sorted(['../../quiz/%s/' % slug, '../%s/' % cycle]), 'last slide has only the quiz button and the back button', ', '.join(btns))
     report('quiz-note' not in src['quiz page'], 'quiz page has no quiz-note paragraph with extra links')
 
 

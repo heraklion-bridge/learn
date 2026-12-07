@@ -225,6 +225,17 @@ html, body { background: #eef4fa; }
 .counts.four { grid-template-columns: repeat(4, 1fr); }
 .flow.three { grid-template-columns: repeat(3, 1fr); }
 
+/* διάταξη ενός χρώματος στα τέσσερα χέρια (εμπάς) */
+.lay { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: ". n ." "w c e" ". s ."; gap: 4px 10px; max-width: 560px; margin: 0 auto; padding: 12px 16px; background: var(--felt); border-radius: 16px; color: #fff; }
+.lay .seat { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 19px; }
+.lay .seat b { font-size: 19px; }
+.lay .seat .cards { display: flex; justify-content: center; }
+.lay .seat .pc { margin: 1px; }
+.lay .n { grid-area: n; } .lay .e { grid-area: e; } .lay .s { grid-area: s; } .lay .w { grid-area: w; }
+.lay .c { grid-area: c; align-self: center; justify-self: center; font-size: 14px; opacity: .65; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+.lay.small { max-width: 440px; }
+.lay.small .seat { font-size: 16px; } .lay.small .seat b { font-size: 16px; }
+
 /* ---------- κατακόρυφη οθόνη (κινητό): ψηλή διάταξη 720×1280 ---------- */
 .portrait .reveal .slides section { padding: 0 20px; }
 .portrait .cols, .portrait .cols.even { grid-template-columns: 1fr; gap: 20px; }
@@ -251,3 +262,6 @@ html, body { background: #eef4fa; }
 .portrait .ladder th, .portrait .ladder td { min-width: 0; height: 44px; font-size: 22px; }
 .portrait .cmp-row { flex-wrap: wrap; }
 .portrait .ladder { width: 100%; }
+.portrait .lay { max-width: 100%; gap: 4px 4px; padding: 10px 8px; }
+.portrait .lay .seat { font-size: 15px; } .portrait .lay .seat b { font-size: 15px; }
+.portrait .lay .pc.xs { min-width: 30px; height: 42px; font-size: 15px; }
