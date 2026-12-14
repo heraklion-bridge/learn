@@ -11,11 +11,11 @@ The site has the same left sidebar and footer as the club's homepage (logo and n
 | `/` | home page: rows for Μαθήματα, Quiz and Για παίκτες | `index.html` |
 | `/lectures/` | central menu **Μαθήματα**: lists the lesson cycles (Α and Β) | `lectures/index.html` |
 | `/lectures/a-kyklos/` | **Α κύκλος Μαθημάτων**: the eight units with their slide counts | `lectures/a-kyklos/index.html` |
-| `/lectures/b-kyklos/` | **Β κύκλος Μαθημάτων**: its units with their slide counts (so far `empas`) | `lectures/b-kyklos/index.html` |
+| `/lectures/b-kyklos/` | **Β κύκλος Μαθημάτων**: its units with their slide counts (so far `empas`, `antam-amyna`, `agorastika-ergaleia`) | `lectures/b-kyklos/index.html` |
 | `/lectures/<unit>/` | lecture slides ([reveal.js](https://revealjs.com) 5.1.0, stored in `lectures/vendor/reveal/`) | `lectures/<unit>/index.html`, `lectures/deck.css`, `lectures/deck.js` |
 | `/quiz/` | central menu **Quiz**: lists the cycles | `quiz/index.html` |
 | `/quiz/a-kyklos/` | **Quiz Α' Κύκλου Μαθημάτων**: the eight quizzes with their question counts | `quiz/a-kyklos/index.html` |
-| `/quiz/b-kyklos/` | **Quiz Β' Κύκλου Μαθημάτων**: its quizzes with their question counts (so far `empas`) | `quiz/b-kyklos/index.html` |
+| `/quiz/b-kyklos/` | **Quiz Β' Κύκλου Μαθημάτων**: its quizzes with their question counts (so far `empas`, `antam-amyna`, `agorastika-ergaleia`) | `quiz/b-kyklos/index.html` |
 | `/quiz/<unit>/` | one quiz per unit | `quiz/<unit>/{index.html,questions.js}` |
 | `/paiktes/symvaseis/`, `/paiktes/symvaseis/<ομάδα>/<σύμβαση>/` | **Συμβάσεις** (a sub-menu of «Για παίκτες», so `noindex`; the old `/symvaseis/…` URLs are redirect stubs): one list of all conventions (a `.sub-head` heading with a line per group; the sidebar shows the conventions without the groups; `/paiktes/symvaseis/<ομάδα>/` is a redirect stub to the list), each with the bidding tree (read-only `<details>` tree, `assets/ctree.js` adds «Σύμπτυξη/Ανάπτυξη όλων»), the replies in tables and two worked examples with all four hands (`.deal`) and the auction (`.auction`, dealer North). Now: «Μετά από άνοιγμα 1NT» with Stayman, Jacoby transfer and Lebensohl. To add a convention, copy a page under `paiktes/symvaseis/meta-anoigma-1nt/`, add it to `SITE.conventions` in `assets/site.js` (sidebar and search), and to the list page under its group heading (not to `sitemap.xml`: `/paiktes/` is not indexed) | `paiktes/symvaseis/**/index.html` |
 | `/paiktes/` | hub for players who finished the lessons or play already. Διανομές, Συμβάσεις, Κουίζ and Υλικό are greyed out as «Σύντομα»; the page is `noindex` and not in the sitemap | `paiktes/index.html` |
@@ -23,7 +23,7 @@ The site has the same left sidebar and footer as the club's homepage (logo and n
 | `/paiktes/systimata/` | **Συστήματα**: a bidding-system editor (tree of calls with their meanings and replies, table view, print / PDF). Same approach as the card: saved in the browser, `.json` file or share link (up to 500 calls) | `paiktes/systimata/{index.html,systimata.js}` |
 | `/mathites/`, `/lectures/mathima-1/`, `/lectures/mathima-2/`, `/quiz/mathima-1/`, `/quiz/mathima-2/`, `/quiz/mathima-5/`, `/quiz/mathima-6/` | old addresses that only redirect (links to them were shared); they must stay | `mathites/index.html`, `lectures/mathima-*/`, `quiz/mathima-*/` |
 
-Units are named by topic and numbered in teaching order, **restarting at 01 in each cycle** (Α: 01–08, Β: 01 `empas`, …) (shown as «Ενότητα NN» in titles and list rows; URLs have no numbers): `vasika-tou-mpritz`, `kanones-agoras`, `epilogi-symvolaiou`, `anoigma-1xa`, `technikes-ektelesis`, `anoigma-1-mazer`, `xemplokarisma-chromatista`, `anoigma-1-miner`; cycle Β: `empas`.
+Units are named by topic and numbered in teaching order, **restarting at 01 in each cycle** (Α: 01–08, Β: 01 `empas`, 02 `antam-amyna`, 03 `agorastika-ergaleia`, …) (shown as «Ενότητα NN» in titles and list rows; URLs have no numbers): `vasika-tou-mpritz`, `kanones-agoras`, `epilogi-symvolaiou`, `anoigma-1xa`, `technikes-ektelesis`, `anoigma-1-mazer`, `xemplokarisma-chromatista`, `anoigma-1-miner`; cycle Β: `empas`, `antam-amyna`.
 
 Shared parts: `assets/site.js` (rail, «Υλικό» sidebar, search, footer: **edit `SITE` at the top**), `assets/style.css`, `assets/quiz.js` (the quiz engine), `assets/stats.js` (statistics, see below). The slide decks use only `lectures/deck.css` / `deck.js` and have no rail.
 
