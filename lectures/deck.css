@@ -119,6 +119,8 @@ html, body { background: #eef4fa; }
 .reveal .auction th { background: var(--band); font: 700 20px var(--r-heading-font); color: var(--ink); }
 .reveal .auction td { font-weight: 700; height: 46px; }
 .reveal .auction td.end { background: #fff2cc; }
+.reveal .auction.tight { font-size: 22px; }
+.reveal .auction.tight th, .reveal .auction.tight td { height: auto; padding: 4px 8px; }
 
 /* κουτί αγορών */
 .bidbox { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 6px; }
@@ -187,6 +189,14 @@ html, body { background: #eef4fa; }
 .reveal .need td.left { text-align: left; }
 .reveal .need td.ok { color: #0b4a7b; }
 .reveal .need td.bad { color: var(--red); }
+.reveal .need td.done { background: #cdeccf; border-color: #5aa469; color: #1e6b2e; }
+/* όμοιες περιπτώσεις συναγωνισμού: ίδιο χρώμα = παρόμοια περίπτωση, μαύρο = δεν υπάρχει */
+.reveal .combos td.c1 { background: #d3f36b; border-color: #a3c53a; color: var(--ink); }
+.reveal .combos td.c2 { background: #8cc98a; border-color: #4f9a4d; color: var(--ink); }
+.reveal .combos td.c3 { background: #ffe27a; border-color: #d9b52e; color: var(--ink); }
+.reveal .combos td.c4 { background: #8a3b12; border-color: #6b2c0b; color: #fff; }
+.reveal .combos td.c5 { background: #f0a36a; border-color: #cf7a3a; color: var(--ink); }
+.reveal .combos td.none { background: #222; border-color: #222; color: #fff; }
 
 /* αποτελέσματα εκτέλεσης (ακριβώς / άνω λεβέ / μέσα) */
 .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 6px; }
@@ -260,6 +270,7 @@ html, body { background: #eef4fa; }
 .portrait .counts.four { grid-template-columns: 1fr 1fr; }
 .portrait .flow.three { grid-template-columns: 1fr; }
 .portrait .flow.four { grid-template-columns: 1fr 1fr; }
+.portrait .flow.four > div:last-child { grid-column: auto; }
 .portrait .counts b { font-size: 52px; }
 .portrait .ladder th, .portrait .ladder td { min-width: 0; height: 44px; font-size: 22px; }
 .portrait .cmp-row { flex-wrap: wrap; }

@@ -142,6 +142,15 @@ def check_unit(slug):
     report(bool(last) and int(last.group(1)) == questions, 'last slide says %d questions' % questions,
            'slide: %s' % (last.group(1) if last else 'missing'))
 
+    # 6b. number of units: cycle pages, their headers and the rows in the two hubs agree
+    for kind, page, word in (('lectures', li, r'ενότητ(?:α|ες)'), ('quiz', qi, 'κουίζ')):
+        rows = len(re.findall(r'<a class="res" href="\.\./', page))
+        head = re.search(r'<div class="list-head"><span><strong>(\d+) %s' % word, page)
+        hub = re.search(r'<a class="res" href="%s/">(?:(?!</a>).)*?<p class="meta">(\d+) ενότητ' % cycle, read('%s/index.html' % kind), re.S)
+        report(bool(head) and int(head.group(1)) == rows and bool(hub) and int(hub.group(1)) == rows,
+               '%s: %d units in the header of %s and in the hub row' % (kind, rows, cycle),
+               'header: %s, hub: %s' % (head.group(1) if head else 'missing', hub.group(1) if hub else 'missing'))
+
     # 7. sitemap, quiz structure
     sm = read('sitemap.xml')
     for kind in ('lectures', 'quiz'):
