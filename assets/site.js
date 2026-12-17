@@ -46,7 +46,11 @@ const SITE = {
       slug: 'c-kyklos', lectures: 'Γ κύκλος', quiz: 'Γ\' κύκλος',
       units: [
         { slug: 'kontr', title: 'Κοντρ', kw: 'κοντρ ομιλίας κοντρ τιμωρίας διάθεση τιμωρίας μετατροπή κοντρ ρεκόντρ αμίλητο χρώμα φιτ takeout double penalty double' },
-        { slug: 'stayman-transfer', title: 'Άνοιγμα 1NT με Stayman και transfer', kw: '1NT Stayman Jacoby transfer 2♣ 2♦ 2♥ 4-φυλλο μαζέρ 5-φυλλο μαζέρ φιτ 4-4 συμβατική αγορά σύμβαση απαντήσεις στο 1NT' }
+        { slug: 'stayman-transfer', title: 'Άνοιγμα 1NT με Stayman και transfer', kw: '1NT Stayman Jacoby transfer 2♣ 2♦ 2♥ 4-φυλλο μαζέρ 5-φυλλο μαζέρ φιτ 4-4 συμβατική αγορά σύμβαση απαντήσεις στο 1NT' },
+        { slug: 'dynata-anoigmata', title: 'Τα δυνατά ανοίγματα', kw: 'δυνατά ανοίγματα 2NT 2♣ 2♦ αρνητική απάντηση δεύτερη αρνητική fast arrival 20-21 22+ πόντοι παιχτικές λεβέ Stayman transfer' },
+        { slug: 'agora-slem', title: 'Η αγορά του σλεμ', kw: 'σλεμ μικρό σλεμ μεγάλο σλεμ Blackwood Gerber ερώτηση άσων ρηγάδες κοντρόλ cuebid 4NT 5NT 4♣ 6NT 33 πόντοι' },
+        { slug: 'veltionontas-tin-krisi', title: 'Βελτιώνοντας την κρίση σας', kw: 'κρίση αξιολόγηση χεριού αναβάθμιση υποβάθμιση πόντοι μήκους κανόνας των 20 κανόνας των 15 3η θέση 4η θέση Matchpoints IMPs Victory Points Board-A-Match στρατηγική αγώνες' },
+        { slug: 'prochorimena-agorastika', title: 'Προχωρημένα αγοραστικά θέματα', kw: 'προχωρημένα αγοραστικά θέματα ισχυρά χέρια φιτ 1Μ 3Μ 4Μ LOTT transfer σε μινέρ 2♠ Texas transfer 4♦ 4♥ Garbage Stayman 4NT 2NT 5-5' }
       ]
     }
   ],
