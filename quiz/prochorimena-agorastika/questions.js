@@ -220,7 +220,7 @@ const QUIZ = {
       q: 'Ο συμπαίκτης άνοιξε 2NT. Πώς γίνεται το transfer σε μινέρ;',
       options: ['Με 3♠', 'Με 3♣', 'Με 4♦', 'Με 3♥'],
       correct: 0,
-      explain: 'Μετά από 2NT το transfer σε μινέρ γίνεται με 3♠. Η Stayman (και η Garbage Stayman) γίνεται με 3♣, και η Texas transfer με 4♦ ή 4♥, όπως και στο 1NT.'
+      explain: 'Μετά από 2NT το transfer σε μινέρ γίνεται με 3♠. Η Stayman γίνεται με 3♣, και η Texas transfer με 4♦ ή 4♥, όπως και στο 1NT.'
     }
   ]
 };
